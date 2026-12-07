@@ -11,7 +11,7 @@
 <script src="https://cdn.jsdelivr.net/npm/otpauth@9.3.6/dist/otpauth.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <style>
-/* Hallmark · shape: kept (app intro) · genre: playful · theme: brand · redesign: full
+/* Hallmark · shape: kept (app intro, selector) · genre: playful · theme: brand · redesign: full
  * paper: oklch(0.53 0.12 252) · accent: oklch(0.77 0.16 80) · display: Nunito · body: Nunito Sans · hero: Split · nav: lockup row · footer: credit row · signature: the cloud mascot set large beside the one action
  * axes: brand-blue/Nunito/amber · posture: split · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, the cloud and a gradient carry the screen; kept the brand rather than add a new device */
@@ -234,24 +234,68 @@ html,body{overflow-x:clip}
 }
 
 /* ── SELECTOR ── */
-.selector-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 20px;gap:0;background:linear-gradient(160deg,#1a6fb5 0%,#0d4a8a 100%);min-height:100dvh}
-.sel-logo{margin-bottom:10px;animation:sel-float 3s ease-in-out infinite}
+/* ══ VISTA SELECTOR · rediseño ══ */
+:root{
+  --sel-row:rgb(4 26 51 / .22); --sel-row-hover:rgb(4 26 51 / .32); --sel-row-press:rgb(4 26 51 / .42); --sel-glow:rgb(244 249 255 / .1);
+  --r-card:16px;
+}
 @keyframes sel-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-.selector-saludo{font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:700;color:rgba(255,255,255,.75);margin-bottom:4px;letter-spacing:.02em}
-.selector-nombre{font-family:'Nunito',sans-serif;font-size:1.45rem;font-weight:900;color:#fff;margin-bottom:4px;text-align:center;padding:0 16px;line-height:1.3;text-shadow:0 2px 8px rgba(0,0,0,.2)}
-.selector-titulo{font-family:'Nunito',sans-serif;font-size:.9rem;font-weight:700;color:rgba(255,255,255,.65);margin-bottom:28px}
-.selector-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;max-width:320px;margin-bottom:20px}
-.sel-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:28px 16px;border-radius:22px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);backdrop-filter:blur(8px);box-shadow:0 8px 32px rgba(0,0,0,.2);cursor:pointer;transition:transform .15s,background .15s}
-.sel-btn:hover{background:rgba(255,255,255,.2);transform:translateY(-3px)}
-.sel-btn:active{transform:scale(.95)}
-.sel-btn.sel-bingo{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.18)}
-.sel-icon{font-size:2.8rem;line-height:1;filter:drop-shadow(0 2px 6px rgba(0,0,0,.2))}
-.sel-lbl{font-family:'Nunito',sans-serif;font-size:1rem;font-weight:900;color:#fff}
-.sel-admin{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:.9rem;font-weight:800;cursor:pointer;border-radius:14px;padding:13px 28px;margin-bottom:20px;font-family:'Nunito',sans-serif;width:100%;max-width:340px;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .15s}
-.sel-admin:hover{background:rgba(255,255,255,.25)}
-.sel-footer{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:4px}
-.sel-footer-txt{font-size:.72rem;color:rgba(255,255,255,.45);font-weight:600}
-.sel-footer-link{font-size:.72rem;color:rgba(255,255,255,.55);font-weight:700;background:none;border:none;cursor:pointer;text-decoration:underline;padding:0}
+.selector-wrap{
+  flex:1;display:flex;justify-content:center;min-height:100dvh;
+  padding:var(--sp-5) clamp(20px,5vw,48px);
+  background:
+    radial-gradient(60% 55% at 85% 30%,var(--sel-glow),transparent 70%),
+    linear-gradient(160deg,var(--intro-a) 0%,var(--intro-b) 100%);
+  color:var(--intro-ink);font-family:var(--f-body);
+}
+.sel-shell{width:100%;max-width:1120px;display:flex;flex-direction:column;gap:var(--sp-6)}
+.sel-top{display:flex;align-items:center;gap:var(--sp-3)}
+.sel-logo{flex:none}
+.sel-logo img{display:block;width:56px;height:auto;filter:drop-shadow(0 4px 12px var(--intro-shadow));animation:sel-float 3s ease-in-out infinite}
+.selector-nombre{font:900 1.5rem/1 var(--f-display);letter-spacing:-.01em}
+.sel-main{flex:1;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;align-items:center;gap:var(--sp-6)}
+.sel-head{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.selector-saludo{font:900 clamp(2.25rem,6vw,3.5rem)/1.05 var(--f-display);letter-spacing:-.02em;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+.selector-titulo{font:600 clamp(1.125rem,2.2vw,1.375rem)/1.5 var(--f-body)}
+.sel-body{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
+.sel-list{display:flex;flex-direction:column;gap:var(--sp-3)}
+.sel-ev{
+  display:flex;align-items:center;gap:var(--sp-4);width:100%;min-height:52px;padding:var(--sp-3) var(--sp-5);
+  border:1px solid var(--intro-rule);border-radius:var(--r-card);background:var(--sel-row);color:var(--intro-ink);
+  font:900 1.125rem/1.3 var(--f-display);text-align:left;cursor:pointer;
+  transition:background-color .15s ease,transform .15s ease;
+}
+.sel-ev-name{flex:1;min-width:0;overflow-wrap:anywhere}
+.sel-ev svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sel-ev:hover{background:var(--sel-row-hover)}
+.sel-ev:active{background:var(--sel-row-press);transform:translateY(1px)}
+.sel-ev:focus-visible,.sel-admin:focus-visible,.sel-footer-link:focus-visible{outline:3px solid var(--intro-focus);outline-offset:3px}
+.sel-ev:disabled{opacity:.5;cursor:default}
+.sel-empty{padding:var(--sp-5) var(--sp-4);border:1px dashed var(--intro-rule);border-radius:var(--r-card);font:600 1rem/1.5 var(--f-body)}
+.sel-admin{
+  align-self:flex-start;display:inline-flex;align-items:center;gap:var(--sp-2);min-height:48px;padding:0 var(--sp-5);
+  border:1px solid var(--intro-ink);border-radius:var(--r-pill);background:transparent;color:var(--intro-ink);
+  font:800 1rem/1 var(--f-display);cursor:pointer;transition:background-color .15s ease,transform .15s ease;
+}
+.sel-admin svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sel-admin:hover{background:var(--sel-row-hover)}
+.sel-admin:active{background:var(--sel-row-press);transform:translateY(1px)}
+.sel-admin:disabled{opacity:.5;cursor:default}
+.sel-foot{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-5);
+  padding-top:var(--sp-4);border-top:1px solid var(--intro-rule);font-size:.875rem;line-height:1.5;
+}
+.sel-foot-end{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-5)}
+.sel-url{font-weight:700}
+.sel-footer-link{padding:var(--sp-2) 0;border:0;background:none;color:inherit;font:700 .875rem/1.5 var(--f-body);text-decoration:underline;cursor:pointer}
+.sel-footer-link:hover{text-decoration-thickness:2px}
+@media(min-width:820px){
+  .sel-main{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--sp-6)}
+}
+@media(prefers-reduced-motion:reduce){
+  .sel-logo img{animation:none}
+  .sel-ev,.sel-admin{transition:none}
+}
 /* ── MODAL PRIVACIDAD ── */
 .priv-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:flex-end;justify-content:center;z-index:400}
 .priv-overlay[hidden]{display:none}
@@ -703,19 +747,30 @@ body{
 <!-- VISTA SELECTOR -->
 <div class="view" id="v-selector">
   <div class="selector-wrap">
-    <div class="sel-logo">
-      <img id="sel-logo-img" src="" alt="ClauNet" style="width:80px;height:auto;filter:drop-shadow(0 4px 16px rgba(0,0,0,.3))">
-    </div>
-    <div class="selector-saludo" id="sel-saludo"></div>
-    <div class="selector-nombre" id="sel-nombre"></div>
-    <div class="selector-titulo">Selecciona un evento</div>
-    <div id="sel-eventos" style="width:100%;max-width:340px;display:flex;flex-direction:column;gap:8px;margin-bottom:12px">
-      <div style="font-size:.8rem;color:rgba(255,255,255,.5);text-align:center;padding:16px">Cargando eventos…</div>
-    </div>
-    <button class="sel-admin" id="sel-admin">⚙️ Configurar evento</button>
-    <div class="sel-footer">
-      <div class="sel-footer-txt">Desarrollado con ❤️ por ClauNet · claunet.cl</div>
-      <button class="sel-footer-link" id="btn-privacidad">🔒 Política de Privacidad</button>
+    <div class="sel-shell">
+      <div class="sel-top">
+        <div class="sel-logo"><img id="sel-logo-img" src="" alt="ClauNet"></div>
+        <div class="selector-nombre" id="sel-nombre"></div>
+      </div>
+      <div class="sel-main">
+        <div class="sel-head">
+          <h1 class="selector-saludo" id="sel-saludo"></h1>
+          <p class="selector-titulo">Selecciona un evento</p>
+        </div>
+        <div class="sel-body">
+          <div id="sel-eventos" class="sel-list">
+            <div class="sel-empty">Cargando eventos…</div>
+          </div>
+          <button class="sel-admin" id="sel-admin" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>Configurar evento</button>
+        </div>
+      </div>
+      <div class="sel-foot">
+        <div class="sel-credit">Desarrollado con <svg class="intro-heart" viewBox="0 0 24 24" role="img" aria-label="cariño"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 5 6.3 5c2 0 3.5 1 4.2 2.2h3C14.2 6 15.700 5 17.700 5 21 5 23.100 8.300 21.600 11.800 19.500 16.400 12 21 12 21z" transform="translate(0 -.5)"/></svg> por ClauNet</div>
+        <div class="sel-foot-end">
+          <div class="sel-url">claunet.cl</div>
+          <button class="sel-footer-link" id="btn-privacidad" type="button">Política de Privacidad</button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -1955,9 +2010,9 @@ const _LOGO_SRC = document.querySelector('#v-intro .intro-logo img')?.src || '';
 
 function _saludoDinamico(){
   const h = new Date().getHours();
-  if(h >= 6  && h < 13) return '🌅 ¡Buenos días!';
-  if(h >= 13 && h < 20) return '☀️ ¡Buenas tardes!';
-  return '🌙 ¡Buenas noches!';
+  if(h >= 6  && h < 13) return '¡Buenos días!';
+  if(h >= 13 && h < 20) return '¡Buenas tardes!';
+  return '¡Buenas noches!';
 }
 
 function mostrarSelector(){
@@ -1989,13 +2044,13 @@ async function cargarEventosSelector(){
   const {data} = await _sb.from('eventos').select('id,nombre,slug,pin_caja,pin_cocina,categorias').eq('activo',true).order('created_at',{ascending:false});
   _selEventos = data || [];
   if(!_selEventos.length){
-    el.innerHTML = '<div style="font-size:.8rem;color:rgba(255,255,255,.5);text-align:center;padding:16px">No hay eventos activos</div>';
+    el.innerHTML = '<div class="sel-empty">No hay eventos activos</div>';
     return;
   }
   el.innerHTML = _selEventos.map(ev => `
-    <button onclick="seleccionarEvento('${ev.id}')" style="width:100%;padding:14px 18px;border:2px solid rgba(255,255,255,.2);border-radius:14px;background:rgba(255,255,255,.12);color:#fff;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:900;cursor:pointer;text-align:left;display:flex;align-items:center;gap:12px;transition:background .15s">
-      <span style="flex:1">${ev.nombre}</span>
-      <span style="font-size:.72rem;opacity:.6;font-weight:700">→</span>
+    <button class="sel-ev" type="button" onclick="seleccionarEvento('${ev.id}')">
+      <span class="sel-ev-name">${ev.nombre}</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
     </button>`).join('');
 }
 
