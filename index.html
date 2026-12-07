@@ -11,7 +11,7 @@
 <script src="https://cdn.jsdelivr.net/npm/otpauth@9.3.6/dist/otpauth.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <style>
-/* Hallmark · shape: kept (app intro, selector) · genre: playful · theme: brand · redesign: full
+/* Hallmark · shape: kept (app intro, selector) · genre: playful · theme: brand · redesign: full (intro, selector), restyle (caja)
  * paper: oklch(0.53 0.12 252) · accent: oklch(0.77 0.16 80) · display: Nunito · body: Nunito Sans · hero: Split · nav: lockup row · footer: credit row · signature: the cloud mascot set large beside the one action
  * axes: brand-blue/Nunito/amber · posture: split · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, the cloud and a gradient carry the screen; kept the brand rather than add a new device */
@@ -713,6 +713,97 @@ body{
 }
 @media(prefers-reduced-motion:reduce){body{background-attachment:scroll}}
 
+/* ══ VISTA CAJA · restyle (la distribución no cambia) ══ */
+#v-caja{--caja-hdr-a:#155f9c;--caja-price:#0d4a8a;--caja-go-bg:#1d7545;--caja-go-ink:#ffffff;--caja-tab-ink:#241a08}
+[data-theme="dark"] #v-caja{--caja-price:var(--acc);--caja-go-bg:var(--grn);--caja-go-ink:#06241a}
+#v-caja .hdr{
+  gap:var(--sp-3);flex-wrap:wrap;padding:var(--sp-3) clamp(16px,3vw,32px);
+  background:linear-gradient(90deg,var(--caja-hdr-a) 0%,var(--intro-b) 100%);
+  color:var(--intro-ink);box-shadow:none;border-bottom:1px solid var(--intro-rule);
+}
+#v-caja .hdr-left{display:flex;align-items:center;gap:var(--sp-3);min-width:0}
+#v-caja .hdr-logo{width:36px;height:auto;flex:none;filter:drop-shadow(0 2px 6px var(--intro-shadow));animation:sel-float 3s ease-in-out infinite}
+#v-caja .hdr-left h1{font:900 1.125rem/1.2 var(--f-display);letter-spacing:-.01em;overflow-wrap:anywhere}
+#v-caja .hdr-left p{font:600 .8125rem/1.3 var(--f-body);opacity:1}
+#v-caja .hdr-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--sp-2)}
+#v-caja .hdr-right{text-align:right;margin-right:var(--sp-2)}
+#v-caja .hdr-right .lbl{font:600 .75rem/1.2 var(--f-body);text-transform:none;letter-spacing:0;opacity:1}
+#v-caja .hdr-right .amt{font:900 clamp(1.6rem,3vw,2rem)/1 var(--f-display);font-variant-numeric:tabular-nums}
+#v-caja .hdr-btn{
+  display:inline-flex;align-items:center;gap:var(--sp-2);min-height:40px;padding:0 var(--sp-4);
+  border:1px solid var(--intro-rule);border-radius:var(--r-pill);background:transparent;color:var(--intro-ink);
+  font:800 .8125rem/1 var(--f-display);cursor:pointer;
+}
+#v-caja .hdr-btn:hover{background:var(--sel-row-hover)}
+#v-caja .hdr-btn:active{background:var(--sel-row-press);transform:translateY(1px)}
+#v-caja .hdr-btn:focus-visible{outline:3px solid var(--intro-focus);outline-offset:3px}
+#v-caja .hdr-btn:disabled{opacity:.5;cursor:default}
+#v-caja .hdr-btn svg,#v-caja .tab-btn svg,#v-caja .cart-hdr-t svg,#v-caja .btn-limp svg,#v-caja .btn-cobr svg{
+  width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round
+}
+#v-caja .prd .stk{color:var(--fg)}
+#v-caja .tabs{gap:var(--sp-2);padding:var(--sp-4) 0 var(--sp-2)}
+#v-caja .tab-btn{
+  display:inline-flex;align-items:center;gap:var(--sp-2);min-height:44px;padding:0 var(--sp-4);
+  border:1px solid var(--bdr);border-radius:var(--r-pill);background:var(--sur);color:var(--fg);
+  font:800 .9375rem/1 var(--f-display);box-shadow:none;transition:background-color .15s ease,border-color .15s ease
+}
+#v-caja .tab-btn:hover{border-color:var(--acc)}
+#v-caja .tab-btn:active{transform:translateY(1px)}
+#v-caja .tab-btn.on{background:var(--yel);border-color:var(--yel);color:var(--caja-tab-ink);box-shadow:none}
+#v-caja .cat-titulo{
+  font:800 1.0625rem/1.3 var(--f-display);text-transform:none;letter-spacing:0;color:var(--fg);
+  padding:var(--sp-5) 0 var(--sp-2);border-bottom:1px solid var(--bdr);margin-bottom:var(--sp-2)
+}
+#v-caja .cat-titulo:first-child{padding-top:var(--sp-2)}
+#v-caja .prd{
+  gap:var(--sp-2);border:1px solid var(--bdr);border-radius:var(--r-card);background:var(--sur);box-shadow:none;
+  transition:background-color .15s ease,border-color .15s ease,transform .15s ease
+}
+#v-caja .prd:hover{transform:none;box-shadow:none;border-color:var(--acc)}
+#v-caja .prd:active{transform:scale(.98)}
+#v-caja .prd:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+#v-caja .prd.incart{border-color:var(--yel);box-shadow:inset 0 0 0 1px var(--yel)}
+#v-caja .prd .nm{font:800 1rem/1.25 var(--f-display);color:var(--fg)}
+#v-caja .prd .pr{font:900 1.125rem/1 var(--f-display);color:var(--caja-price);font-variant-numeric:tabular-nums}
+#v-caja .cart-box{border:1px solid var(--bdr);border-radius:var(--r-card);background:var(--sur);box-shadow:none}
+#v-caja .cart-hdr{
+  align-items:center;gap:var(--sp-2);padding:var(--sp-3) var(--sp-4);background:transparent;color:var(--fg);
+  font:800 1rem/1.2 var(--f-display);border-bottom:1px solid var(--bdr)
+}
+#v-caja .cart-hdr-t{display:inline-flex;align-items:center;gap:var(--sp-2)}
+#v-caja #caja-count{color:var(--caja-price);font:800 .875rem/1.2 var(--f-body)}
+#v-caja .cart-empty{padding:var(--sp-6) var(--sp-4);font:600 1rem/1.5 var(--f-body);color:var(--fg2)}
+#v-caja .ci-sub{color:var(--caja-price)}
+#v-caja .qb{width:40px;height:40px;border-radius:var(--r-pill);border:1px solid var(--bdr);background:var(--bg);color:var(--fg)}
+#v-caja .qb:active{transform:scale(.94)}
+#v-caja .qb:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+#v-caja .btn-limp,#v-caja .btn-cobr{
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:52px;
+  padding:0 var(--sp-5);border-radius:var(--r-pill);font:900 1rem/1 var(--f-display);cursor:pointer
+}
+#v-caja .btn-limp{border:1px solid var(--fg2);background:transparent;color:var(--fg)}
+#v-caja .btn-limp:hover{border-color:var(--acc);background:var(--sel-row)}
+#v-caja .btn-limp:active{transform:translateY(1px)}
+#v-caja .btn-cobr{border:0;background:var(--caja-go-bg);color:var(--caja-go-ink);box-shadow:none}
+#v-caja .btn-cobr:hover:not(:disabled){filter:brightness(1.1);transform:none}
+#v-caja .btn-cobr:active:not(:disabled){transform:translateY(1px)}
+#v-caja .btn-cobr:disabled{opacity:1;background:var(--bdr);color:var(--fg2);cursor:default}
+#v-caja .btn-limp:focus-visible,#v-caja .btn-cobr:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+#v-caja .ped-bar{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-2);padding:var(--sp-3) 2px var(--sp-2)}
+#v-caja .ped-t{font:800 1rem/1.3 var(--f-display);color:var(--fg)}
+#v-caja .ped-sub{font:700 .875rem/1.3 var(--f-body);color:var(--fg);margin-bottom:var(--sp-3)}
+#v-caja .ped-conn{font:600 .875rem/1.3 var(--f-body);color:var(--fg2)}
+@media(max-width:599px){
+  #v-caja .hdr{padding:var(--sp-3) var(--sp-4)}
+  #v-caja .hdr-actions{width:100%;justify-content:space-between}
+  #v-caja .hdr-right{margin-right:0;text-align:left}
+  #v-caja .tab-btn{padding:0 var(--sp-3);font-size:.875rem}
+}
+@media(prefers-reduced-motion:reduce){
+  #v-caja .hdr-logo{animation:none}
+  #v-caja .tab-btn,#v-caja .prd{transition:none}
+}
 </style>
 </head>
 <body>
@@ -1053,22 +1144,22 @@ body{
 
 <!-- ══ VISTA: CAJA ══ -->
 <div class="view" id="v-caja">
-  <div class="hdr" style="background:linear-gradient(90deg,#1a6fb5 0%,#0d4a8a 100%)">
-    <div class="hdr-left" style="display:flex;align-items:center;gap:10px">
-      <img id="caja-logo-hdr" src="" alt="" style="width:36px;height:auto;animation:sel-float 3s ease-in-out infinite;filter:drop-shadow(0 2px 6px rgba(0,0,0,.3))">
+  <div class="hdr">
+    <div class="hdr-left">
+      <img id="caja-logo-hdr" class="hdr-logo" src="" alt="">
       <div>
         <h1 id="caja-nombre">Caja</h1>
-        <p>Caja Rápida · ClauNet</p>
+        <p>Caja Rápida de ClauNet</p>
       </div>
     </div>
-    <div style="display:flex;gap:8px;align-items:center">
+    <div class="hdr-actions">
       <div class="hdr-right">
         <div class="lbl">Total venta</div>
         <div class="amt" id="caja-total">$0</div>
       </div>
-      <button class="hdr-btn" id="btn-salir-caja" style="background:rgba(255,255,255,.12)">← Salir</button>
-      <button class="hdr-btn" id="btn-dark-toggle" title="Cambiar tema" style="background:rgba(255,255,255,.12);font-size:.72rem;padding:0 10px;line-height:1.2;min-width:80px"></button>
-      <button class="hdr-btn" id="btn-ir-admin2" style="font-size:.75rem;gap:4px;display:flex;align-items:center">⚙️ Config</button>
+      <button class="hdr-btn" id="btn-salir-caja" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Salir</button>
+      <button class="hdr-btn" id="btn-dark-toggle" type="button" title="Cambiar tema"></button>
+      <button class="hdr-btn" id="btn-ir-admin2" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>Config</button>
     </div>
   </div>
   <div class="content">
@@ -1076,21 +1167,21 @@ body{
     <div id="caja-grids"></div>
     <div id="tab-historial" hidden></div>
     <div id="tab-pedidos" hidden>
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 2px 8px;gap:8px">
-        <span style="font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:var(--fg2)">📥 Pedidos entrantes</span>
+      <div class="ped-bar">
+        <span class="ped-t">Pedidos entrantes</span>
         <div style="display:flex;align-items:center;gap:8px">
-          <span id="pedidos-conn" style="font-size:.7rem;color:var(--fg2)">⚪ Conectando…</span>
-          <button onclick="sbActualizar()" style="padding:4px 10px;border-radius:8px;border:1px solid var(--bdr);background:var(--sur);color:var(--fg2);font-size:.72rem;font-weight:800;min-height:auto">🔄 Actualizar</button>
+          <span id="pedidos-conn" class="ped-conn">Conectando…</span>
+          <button onclick="sbActualizar()" style="padding:4px 10px;border-radius:8px;border:1px solid var(--bdr);background:var(--sur);color:var(--fg2);font-size:.72rem;font-weight:800;min-height:auto">Actualizar</button>
         </div>
       </div>
-      <div id="pedidos-lista"><div class="pedidos-vacio">Esperando pedidos… 👀</div></div>
+      <div id="pedidos-lista"><div class="pedidos-vacio">Esperando pedidos…</div></div>
       <div style="margin-top:14px;border-top:1px solid var(--bdr);padding-top:12px">
-        <div style="font-size:.72rem;color:var(--fg2);font-weight:700;margin-bottom:10px">🔗 Accesos rápidos</div>
+        <div class="ped-sub">Accesos rápidos</div>
         <div style="display:flex;flex-direction:column;gap:14px">
           <div style="display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:10px;padding:8px 10px;border:1px solid var(--bdr)">
             <div id="caja-qr-menu" style="width:90px;height:90px;min-width:90px;border-radius:6px;overflow:hidden;background:#fff"></div>
             <div style="flex:1">
-              <div style="font-size:.8rem;font-weight:900;color:var(--fg)">📱 Menú clientes</div>
+              <div style="font-size:.8rem;font-weight:900;color:var(--fg)">Menú clientes</div>
               <div style="font-size:.72rem;color:var(--fg2);margin-top:2px;margin-bottom:8px">Clientes escanean para pedir</div>
               <button id="btn-abrir-menu" onclick="abrirLinkEvento('menu')" style="padding:6px 14px;border:none;border-radius:8px;background:var(--acc);color:#fff;font-family:'Nunito',sans-serif;font-size:.75rem;font-weight:900;cursor:pointer">↗ Abrir menú</button>
             </div>
@@ -1098,7 +1189,7 @@ body{
           <div style="display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:10px;padding:8px 10px;border:2px solid var(--grn)">
             <div id="caja-qr-cocina" style="width:90px;height:90px;min-width:90px;border-radius:6px;overflow:hidden;background:#fff"></div>
             <div style="flex:1">
-              <div style="font-size:.8rem;font-weight:900;color:var(--grn)">🍳 Vista cocina</div>
+              <div style="font-size:.8rem;font-weight:900;color:var(--grn)">Vista cocina</div>
               <div style="font-size:.72rem;color:var(--fg2);margin-top:2px;margin-bottom:8px">Para la pantalla de la cocina</div>
               <button onclick="abrirLinkEvento('cocina')" style="padding:6px 14px;border:none;border-radius:8px;background:var(--grn);color:#fff;font-family:'Nunito',sans-serif;font-size:.75rem;font-weight:900;cursor:pointer">↗ Abrir cocina</button>
             </div>
@@ -1108,14 +1199,14 @@ body{
     </div>
     <div class="cart-box">
       <div class="cart-hdr">
-        <span>🛒 Pedido actual</span>
-        <span id="caja-count" style="color:var(--acc)"></span>
+        <span class="cart-hdr-t"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>Pedido actual</span>
+        <span id="caja-count"></span>
       </div>
-      <div id="caja-cart"><div class="cart-empty">Toca un producto para agregar ☝️</div></div>
+      <div id="caja-cart"><div class="cart-empty">Toca un producto para agregar</div></div>
     </div>
     <div class="acts">
-      <button class="btn-limp" id="btn-limp">🗑️ Limpiar</button>
-      <button class="btn-cobr" id="btn-cobr" disabled>✅ Cobrar</button>
+      <button class="btn-limp" id="btn-limp" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>Limpiar</button>
+      <button class="btn-cobr" id="btn-cobr" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Cobrar</button>
     </div>
   </div>
 </div>
@@ -1673,16 +1764,16 @@ function renderTabs(){
   cont.innerHTML = '';
 
   const tabs = [
-    {id:'productos', label:'🛒 Productos'},
-    {id:'pedidos',   label:'📥 Pedidos', badge:true},
-    {id:'historial', label:'📋 Historial'},
+    {id:'productos', label:'Productos', icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>'},
+    {id:'pedidos',   label:'Pedidos', icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>', badge:true},
+    {id:'historial', label:'Historial', icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>'},
   ];
   tabs.forEach(t => {
     const wrap = document.createElement('div');
     wrap.className = 'tab-pedidos-wrap';
     const b = document.createElement('button');
     b.className = 'tab-btn' + (tabActivo===t.id?' on':'');
-    b.textContent = t.label;
+    b.innerHTML = t.icon + '<span>' + t.label + '</span>';
     b.id = t.id==='pedidos'?'tab-btn-pedidos':'';
     b.onclick = () => setTab(t.id);
     wrap.appendChild(b);
@@ -1774,7 +1865,7 @@ function renderCarrito(){
   const body = document.getElementById('caja-cart');
   const btnC = document.getElementById('btn-cobr');
   if(!ids.length){
-    body.innerHTML='<div class="cart-empty">Toca un producto para agregar ☝️</div>';
+    body.innerHTML='<div class="cart-empty">Toca un producto para agregar</div>';
     document.getElementById('caja-count').textContent='';
     document.getElementById('caja-total').textContent='$0';
     btnC.disabled=true; return;
@@ -2134,7 +2225,7 @@ document.getElementById('bingo-cerrar-ronda').onclick = () => {
 /* ── Toggle dark/light ── */
 function _isDark(){ return document.documentElement.getAttribute('data-theme')==='dark'; }
 function _updateToggleBtns(){
-  const txt = _isDark() ? "👀 Pa' los que ven bien" : "😴 Pa' los que no duermen";
+  const txt = _isDark() ? "Pa' los que ven bien" : "Pa' los que no duermen";
   ['btn-dark-toggle','bingo-dark-toggle'].forEach(id=>{
     const el=document.getElementById(id);
     if(el) el.textContent=txt;
@@ -2309,7 +2400,7 @@ function sbSuscribir(eventoNombre){
   _eventoActual = eventoNombre;
   if(_sbChannel){ _sb.removeChannel(_sbChannel); }
   const conn = document.getElementById('pedidos-conn');
-  if(conn) conn.textContent = '🟡 Conectando…';
+  if(conn) conn.textContent = 'Conectando…';
 
   // Realtime — sin filter para evitar problemas con caracteres especiales
   // filtramos en el cliente
@@ -2328,7 +2419,7 @@ function sbSuscribir(eventoNombre){
     )
     .subscribe(status => {
       const conn = document.getElementById('pedidos-conn');
-      if(conn) conn.textContent = status === 'SUBSCRIBED' ? '🟢 En línea' : '🔴 Sin conexión';
+      if(conn) conn.textContent = status === 'SUBSCRIBED' ? 'En línea' : 'Sin conexión';
     });
 
   sbActualizar();
@@ -2337,13 +2428,13 @@ function sbSuscribir(eventoNombre){
 async function sbActualizar(){
   if(!_sb || !_eventoActual) return;
   const btn = document.querySelector('[onclick="sbActualizar()"]');
-  if(btn){ btn.textContent = '⏳'; btn.disabled = true; }
+  if(btn){ btn.textContent = 'Actualizando…'; btn.disabled = true; }
   const {data, error} = await _sb.from('pedidos')
     .select('*')
     .eq('evento', _eventoActual)
     .in('estado',['pendiente','confirmado'])
     .order('created_at', {ascending:false});
-  if(btn){ btn.textContent = '🔄 Actualizar'; btn.disabled = false; }
+  if(btn){ btn.textContent = 'Actualizar'; btn.disabled = false; }
   if(data){ _pedidos = data; renderPedidos(); actualizarBadgePedidos(); }
   if(error) console.error('sbActualizar error:', error);
 }
